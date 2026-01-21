@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zappar Portal Door</title>
+
+  <script src="https://aframe.io/releases/1.4.1/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.2.0/dist/aframe-extras.min.js"></script>
+
+  <script src="https://libs.zappar.com/zappar-aframe/3.1.0/zappar-aframe.js"></script>
+</head>
+
+<body>
+  <!-- DISOLVE BUTTON-->
+  <div class="button-container">
+    <button id="dissolve-btn">Dissolve Effect ✨</button>
+  </div>
+
+  <!-- renderer="colorManagement: true" -->
+  <a-scene renderer-config>
+    <!-- Assets -->
+    <a-assets>
+      <img id="indicator-img" src="images/ground-indicator.png" />
+      <img id="skybox-img" src="images/skybox.jpg" />
+
+      <a-asset-item id="portal-door-model" src="models/a_door_portal.glb"></a-asset-item>
+    </a-assets>
+
+    <!-- Ask user for camera permissions, display some text if permission is denied -->
+    <a-entity zappar-permissions-ui id="permissions"></a-entity>
+
+    <!-- Camera + Raycaster -->
+    <a-camera id="camera" zappar-camera portal-camera cursor="rayOrigin: mouse; fuse: false"
+      raycaster="objects: .cantap">
+    </a-camera>
+
+    <a-light type="ambient" intensity="0.6"></a-light>
+
+    <a-entity zappar-instant="placement-mode: true;" id="instant-group">
+      <a-entity light="
+          type: directional;
+          intensity: 1.2;
+          target: #portal-door" position="1 4.3 2.5">
+      </a-entity>
+
+      <!-- Ground hider to reveal the door through it - apply an offset to hide it at the start -->
+      <a-plane id="ground-hider" width="32" height="32" position="0 -10000 10000" rotation="-90 0 0"
+        hider-material></a-plane>
+
+      <a-entity id="portal-content" position="0 -10000 10000">
+        <!-- SkyBox 360 image -->
+        <a-sky id="sky" src="#skybox-img" vertical-dissolve radius="90"></a-sky>
+
+        <!-- 3D Door -->
+        <a-entity id="portal-door" door class="cantap" gltf-model="#portal-door-model" position="0 -0.2 0.1"
+          rotation="0 0 0" scale="35 35 35" visible="true">
+        </a-entity>
+
+        <!-- Hider walls -->
+        <a-entity id="hider-walls">
+          <a-box id="front-left" scale="28 100 0.1" position="-15.15 50 0.5" hider-material></a-box>
+          <a-box id="front-right" scale="28 100 0.1" position="15.15 50 0.5" hider-material></a-box>
+          <a-box id="front-middle" scale="6 100 0.1" position="0 54.55 0.5" hider-material></a-box>
+
+          <a-box id="top" scale="100 1 100" position="0 100 49.5" hider-material></a-box>
+          <a-box id="bottom" scale="100 1 100" position="0 -0.6 50" hider-material></a-box>
+
+          <a-box id="back" scale="100 100 1" position="0 0 75" hider-material></a-box>
+          <a-box id="back-left" scale="1 100 100" position="-30 50 50" hider-material></a-box>
+          <a-box id="back-right" scale="1 100 100" position="30 50 50" hider-material></a-box>
+        </a-entity>
+
+        <!-- Effects -->
+        <a-entity id="ripples" ripples></a-entity>
+        <a-entity id="fireflies"></a-entity>
+      </a-entity>
+
+      <a-entity tap-place-door>
+        <a-circle id="placement-indicator" radius="1" rotation="-90 0 0" material="
+        shader: flat;
+        src: #indicator-img;
+        transparent: true;
+      " class="cantap">
+          <a-entity id="tap-text" rotation="90 0 0" scale="6 6 6" position="0 6 0"
+            text="width: 2; lineHeight: 50; align: center; color: white; value: Tap Portal Door">
+          </a-entity>
+        </a-circle>
+      </a-entity>
+    </a-entity>
+  </a-scene>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
