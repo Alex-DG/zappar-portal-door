@@ -1,4 +1,4 @@
-# Zappar Universal SDK - WebAR Portal Door
+# Zappar Universal AR SDK - WebAR Portal Door
 
 ## Description
 
@@ -64,7 +64,7 @@ yarn build
 ### Utilities (`src/components/hider-material.js`)
 - **hider-material**: A utility component that sets `colorWrite: false` on a mesh material. This creates an "invisible cloak" effect, allowing objects inside the portal to be revealed only through the door opening while occluding the background.
 
-## Migration Note: 8th Wall Cloud Editor (A-Frame) → Zappar Universal SDK (A-Frame)
+## Migration Note: 8th Wall Cloud Editor (A-Frame) → Zappar Universal AR SDK (A-Frame)
 
 ### Camera
 - **Camera Configuration**: zappar-camera is required on your scene's camera.
