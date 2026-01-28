@@ -3,7 +3,7 @@
 ## Description
 
 - Place an AR door that opens your reality to a different world.
-- This project showcases how to convert an 8th Wall Cloud Editor project to the Zappar Universal SDK using A-Frame.
+- This project showcases how to convert an 8th Wall Cloud Editor project to the Zappar Universal AR SDK using A-Frame.
 - [8th Wall Migration Guide](https://www.8thwall.com/docs/migration/)
 - [Zappar Universal AR SDK + A-Frame Template](https://github.com/Alex-DG/zappar-aframe-template)
   
